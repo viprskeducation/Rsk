@@ -160,7 +160,16 @@ const DEF_P=[
  {grad:"linear-gradient(135deg,#0f2b5b,#1b6ca8 60%,#2fb7a8)",caption:"Har doubt ka solution"},
  {grad:"linear-gradient(135deg,#3a0f3f,#a2305e 60%,#f0a04b)",caption:"Padhai hogi bilkul VIP"}
 ];
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ 
 const ADMIN_PASSWORD="RSK@2027#Admin";
+ const SUPABASE_URL = "https://wwxiltvrwszkxdinrlnz.supabase.co";
+const SUPABASE_KEY = "अपनी Publishable Key यहाँ डालें";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 const STORE_KEY="rsk_education_local_v1";
 const $=id=>document.getElementById(id);
 let unlocked=false,slideData=DEF_P,idx=0,timer=null;
