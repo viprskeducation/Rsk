@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101226">
+<title>RSK Education | Learn. Grow. Succeed.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1c2742;--text:#f5f7ff;--muted:#b8c2d9;--gold:#f3c969;--line:#34415f;--green:#1eaa72;--red:#d84c5b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;line-height:1.6}a{color:inherit}button,input,textarea{font:inherit}header{position:sticky;top:0;z-index:20;background:#0b1020ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:16px}.brand{font-weight:900;color:var(--gold);font-size:1.2rem}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-size:.92rem}nav a:hover{color:var(--gold)}.hero{min-height:430px;display:grid;place-items:center;text-align:center;padding:70px 7%;background:radial-gradient(circle at 20% 20%,#34416d 0,transparent 35%),linear-gradient(135deg,#121a32,#271d3c)}.hero-inner{max-width:850px}.pill{display:inline-block;border:1px solid #8d7849;color:var(--gold);padding:5px 14px;border-radius:30px;font-size:.8rem;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.1;margin:18px 0}.hero p{color:#d5dcef;font-size:1.05rem}.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;background:var(--gold);color:#211a0b;font-weight:800;text-decoration:none;cursor:pointer;margin:4px}.btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}.btn.danger{background:var(--red);color:white}.btn.small{padding:6px 10px;font-size:.85rem}.status{padding:10px 14px;border-radius:10px;background:#1b2a43;color:var(--muted);margin:12px auto;max-width:1000px}.status.ok{color:#a7f3d0}.status.err{color:#fecaca}section{padding:58px 6%;scroll-margin-top:75px}.section-head{text-align:center;margin-bottom:28px}.section-head small{color:var(--gold);font-weight:800;letter-spacing:.14em}.section-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:5px 0}.section-head p{color:var(--muted);margin:0}.grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:linear-gradient(145deg,var(--panel),#11192c);border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;flex-direction:column;gap:9px;min-width:0}.card .emoji{font-size:2rem}.card h3{margin:0;font-size:1.18rem}.card p{color:var(--muted);margin:0;white-space:pre-wrap}.price{color:var(--gold);font-weight:900;margin-top:auto}.card .btn{align-self:flex-start}.empty{text-align:center;color:var(--muted);padding:22px}.slider{max-width:1050px;margin:20px auto 0;background:#11192c;border:1px solid var(--line);padding:18px;border-radius:16px;text-align:center}.slide-caption{color:var(--gold);font-weight:700}.admin{background:#10182b;border-top:1px solid var(--line)}.admin-wrap{max-width:1150px;margin:auto}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.admin-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.admin-box h3{margin-top:0;color:var(--gold)}label{display:block;font-size:.9rem;color:var(--muted);margin:9px 0 4px}input,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0b1325;color:var(--text)}textarea{min-height:75px;resize:vertical}.admin-list{margin-top:12px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.admin-item span{overflow-wrap:anywhere;flex:1}.hidden{display:none!important}.loginbox{max-width:440px;margin:20px auto;background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--line)}footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line)}.notice{font-size:.85rem;color:var(--muted)}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{min-height:390px}section{padding:45px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">👑 RSK Education</div>
+  <nav>
+    <a href="#courses">Courses</a><a href="#notes">FREE NOTES</a><a href="#websites">Websites</a><a href="#contact">Contact</a><a href="#admin">Admin</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <span class="pill">★ LEARN WITH RSK ★</span>
+    <h1>Seekho Aaj,<br><span style="color:var(--gold)">Banao Apna Future</span></h1>
+    <p>Online classes, free notes aur useful learning resources — sab ek jagah.</p>
+    <a class="btn" href="#courses">Explore Courses</a>
+    <a class="btn secondary" href="#notes">Free Notes</a>
+    <div class="slider"><div id="slideCaption" class="slide-caption">RSK Education – आपका अपना learning platform</div></div>
+  </div>
+</section>
+
+<div id="connectionStatus" class="status">Supabase se connect ho raha hai…</div>
+
+<section id="courses">
+  <div class="section-head"><small>LEARN WITH THE BEST</small><h2>Our Courses</h2><p>Apne goal ke hisaab se course chuniye.</p></div>
+  <div id="courseGrid" class="grid"><div class="empty">Loading…</div></div>
+</section>
+
+<section id="notes">
+  <div class="section-head"><small>FREE LEARNING MATERIAL</small><h2>FREE NOTES</h2><p>Students ke liye free PDFs aur study material.</p></div>
+  <div id="notesGrid" class="grid"><div class="empty">Loading…</div></div>
+</section>
+
+<section id="websites">
+  <div class="section-head"><small>USEFUL LINKS</small><h2>Our Websites</h2><p>Hamare useful education websites.</p></div>
+  <div id="websiteGrid" class="grid"><div class="empty">Loading…</div></div>
+</section>
+
+<section id="contact">
+  <div class="section-head"><small>GET IN TOUCH</small><h2>Contact Us</h2></div>
+  <div id="contactPublic" class="card" style="max-width:700px;margin:auto;text-align:center">Contact details jald update honge.</div>
+</section>
+
+<section id="admin" class="admin">
+ <div class="admin-wrap">
+  <div class="section-head"><small>WEBSITE MANAGEMENT</small><h2>Admin Panel</h2><p>Admin account se login karke content manage karein.</p></div>
+  <div id="loginPanel" class="loginbox">
+    <h3>Admin Login</h3>
+    <label>Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+    <label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Supabase Auth password">
+    <button class="btn" id="loginBtn" type="button">Login</button>
+    <div id="loginMessage" class="notice">Admin account Supabase Dashboard → Authentication → Users mein banayein. Public signup is page par nahi hai.</div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+   <div class="status ok">Admin login active. Changes Supabase database mein save honge.</div>
+   <div style="text-align:center;margin-bottom:18px"><button class="btn secondary" id="logoutBtn" type="button">Logout</button></div>
+   <div class="admin-grid">
+    <div class="admin-box">
+     <h3>📘 Manage Courses</h3>
+     <form id="courseForm">
+      <input type="hidden" name="id">
+      <label>Course name</label><input name="title" required placeholder="Class 12 Maths">
+      <label>Description</label><textarea name="desc" placeholder="Course details"></textarea>
+      <label>Fees</label><input name="price" placeholder="Free / ₹499">
+      <label>Emoji</label><input name="icon" maxlength="8" placeholder="📘">
+      <button class="btn" type="submit">Save Course</button><button class="btn secondary" type="button" data-reset="courseForm">Clear</button>
+     </form><div id="courseAdminList" class="admin-list"></div>
+    </div>
+
+    <div class="admin-box">
+     <h3>📚 Manage FREE NOTES</h3>
+     <form id="noteForm">
+      <input type="hidden" name="id">
+      <label>Notes title</label><input name="title" required placeholder="Class 12 Maths Notes">
+      <label>Description</label><textarea name="desc" placeholder="Chapter-wise PDF notes"></textarea>
+      <label>Google Drive / PDF URL</label><input name="url" type="url" placeholder="https://...">
+      <label>Emoji</label><input name="icon" maxlength="8" placeholder="📚">
+      <button class="btn" type="submit">Save Notes Box</button><button class="btn secondary" type="button" data-reset="noteForm">Clear</button>
+     </form><div id="noteAdminList" class="admin-list"></div>
+    </div>
+
+    <div class="admin-box">
+     <h3>🌐 Manage Websites</h3>
+     <form id="websiteForm">
+      <input type="hidden" name="id">
+      <label>Website name</label><input name="title" required placeholder="RSK Education">
+      <label>Description</label><textarea name="desc" placeholder="Website details"></textarea>
+      <label>Website URL</label><input name="url" type="url" required placeholder="https://example.com">
+      <label>Emoji</label><input name="icon" maxlength="8" placeholder="🌐">
+      <button class="btn" type="submit">Save Website</button><button class="btn secondary" type="button" data-reset="websiteForm">Clear</button>
+     </form><div id="websiteAdminList" class="admin-list"></div>
+    </div>
+
+    <div class="admin-box">
+     <h3>☎️ Contact Details</h3>
+     <form id="contactForm">
+      <label>Phone / WhatsApp number</label><input name="phone" placeholder="10 digit number">
+      <label>Email</label><input name="email" type="email" placeholder="email@example.com">
+      <label>Address</label><textarea name="address" placeholder="Address"></textarea>
+      <button class="btn" type="submit">Save Contact</button>
+     </form>
+    </div>
+
+    <div class="admin-box">
+     <h3>🖼️ Home Slider Text</h3>
+     <form id="slideForm">
+      <label>Slider caption</label><input name="caption" placeholder="Live classes, expert teachers">
+      <button class="btn" type="submit">Save Slider Text</button>
+     </form>
+     <p class="notice">Is version mein slider text manage hota hai. Photo upload ko alag storage bucket aur policies ke saath setup karna hoga.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> RSK Education. All rights reserved.</footer>
+
+<script>
+(() => {
+'use strict';
+
+// Supabase project settings supplied for this website.
+const SUPABASE_URL = 'https://wwxiltvrwszkxdinrlnz.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3eGlsdHZyd3N6a3hkaW5ybG56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzQxNTQsImV4cCI6MjExMjc1MDE1NH0.5EP7uyf51_hPW3RJ4Hax2LuFCVx1hRua1nrOk6Fax0g';
+const TABLE = 'rsk_site_content';
+const ROW_ID = 1;
+const $ = id => document.getElementById(id);
+const statusBox = $('connectionStatus');
+let supabaseClient = null;
+let siteData = {courses:[], notes:[], websites:[], contact:{phone:'',email:'',address:''}, sliderCaption:'RSK Education – आपका अपना learning platform'};
+let currentUser = null;
+
+function setStatus(message, type='') {
+  statusBox.textContent = message;
+  statusBox.className = 'status' + (type ? ' '+type : '');
+}
+function escapeHTML(value='') {
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function safeURL(value) {
+  try { const u = new URL(String(value||'')); return ['https:','http:'].includes(u.protocol) ? u.href : ''; }
+  catch { return ''; }
+}
+function makeId() { return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(16).slice(2)); }
+function renderCards(containerId, items, kind) {
+  const box = $(containerId);
+  if (!items || !items.length) { box.innerHTML = '<div class="empty">Abhi koi item add nahi kiya gaya hai.</div>'; return; }
+  box.innerHTML = items.map(item => {
+    const title = escapeHTML(item.title || '');
+    const desc = escapeHTML(item.desc || '');
+    const icon = escapeHTML(item.icon || (kind==='websites'?'🌐':'📚'));
+    let action = '';
+    if (kind === 'courses') action = '<div class="price">'+escapeHTML(item.price || 'Details ke liye sampark karein')+'</div><a class="btn" href="#contact">Enquire Now</a>';
+    if (kind === 'notes') {
+      const url = safeURL(item.url);
+      action = url ? '<a class="btn" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Open Notes ↗</a>' : '<span class="notice">PDF link jald add hoga.</span>';
+    }
+    if (kind === 'websites') {
+      const url = safeURL(item.url);
+      action = url ? '<a class="btn" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>' : '';
+    }
+    return '<article class="card"><div class="emoji">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p>'+action+'</article>';
+  }).join('');
+}
+function renderPublic() {
+  renderCards('courseGrid', siteData.courses, 'courses');
+  renderCards('notesGrid', siteData.notes, 'notes');
+  renderCards('websiteGrid', siteData.websites, 'websites');
+  $('slideCaption').textContent = siteData.sliderCaption || 'RSK Education';
+  const c = siteData.contact || {};
+  const parts = [];
+  if (c.phone) parts.push('Phone / WhatsApp: '+escapeHTML(c.phone));
+  if (c.email) parts.push('Email: '+escapeHTML(c.email));
+  if (c.address) parts.push('Address: '+escapeHTML(c.address));
+  $('contactPublic').innerHTML = parts.length ? parts.join('<br>') : 'Contact details jald update honge.';
+}
+async function loadData() {
+  const {data, error} = await supabaseClient.from(TABLE).select('content').eq('id', ROW_ID).maybeSingle();
+  if (error) throw error;
+  if (data && data.content && typeof data.content === 'object') {
+    siteData = {...siteData, ...data.content};
+    siteData.courses = Array.isArray(siteData.courses) ? siteData.courses : [];
+    siteData.notes = Array.isArray(siteData.notes) ? siteData.notes : [];
+    siteData.websites = Array.isArray(siteData.websites) ? siteData.websites : [];
+    siteData.contact = siteData.contact || {phone:'',email:'',address:''};
+  }
+  renderPublic();
+}
+async function saveData() {
+  if (!currentUser) throw new Error('Pehle admin login karein.');
+  const {error} = await supabaseClient.from(TABLE).upsert({id:ROW_ID, content:siteData, updated_at:new Date().toISOString()},{onConflict:'id'});
+  if (error) throw error;
+  renderPublic();
+  setStatus('Changes successfully Supabase mein save ho gaye.','ok');
+}
+function showAdmin() {
+  $('loginPanel').classList.toggle('hidden', !!currentUser);
+  $('dashboard').classList.toggle('hidden', !currentUser);
+  if (currentUser) renderAdminLists();
+}
+function formValues(form) { return Object.fromEntries(new FormData(form).entries()); }
+function resetForm(id) { $(id).reset(); const hidden=$(id).querySelector('[name=id]'); if(hidden) hidden.value=''; }
+function bindContentForm(formId, key) {
+  $(formId).addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const form=e.currentTarget, values=formValues(form), id=values.id;
+    if (key !== 'contact') {
+      if (key !== 'websites' && !values.title.trim()) return alert('Title likhein.');
+      if (key === 'websites' && !safeURL(values.url)) return alert('Valid http/https website URL daalein.');
+      if (key === 'notes' && values.url && !safeURL(values.url)) return alert('Valid http/https PDF URL daalein.');
+      const record={...values,id:id || makeId()};
+      delete record.id;
+      const list=siteData[key];
+      if (id) {
+        const index=list.findIndex(x=>x.id===id);
+        if(index>=0) list[index]={...list[index],...record,id};
+        else list.push({...record,id});
+      } else list.push({...record,id:makeId()});
+    } else {
+      siteData.contact={phone:values.phone.trim(),email:values.email.trim(),address:values.address.trim()};
+    }
+    try { await saveData(); resetForm(formId); renderAdminLists(); }
+    catch(err) { alert('Save nahi hua: '+err.message); }
+  });
+}
+function renderAdminLists() {
+  const groups=[['courses','courseAdminList','courseForm'],['notes','noteAdminList','noteForm'],['websites','websiteAdminList','websiteForm']];
+  for (const [key,containerId,formId] of groups) {
+    $(containerId).innerHTML = (siteData[key]||[]).map(item =>
+      '<div class="admin-item"><span>'+escapeHTML(item.title)+'</span><button class="btn small secondary" data-edit="'+key+'" data-id="'+escapeHTML(item.id)+'">Edit</button><button class="btn small danger" data-delete="'+key+'" data-id="'+escapeHTML(item.id)+'">Delete</button></div>'
+    ).join('') || '<p class="notice">Abhi koi item nahi hai.</p>';
+  }
+  const c=siteData.contact||{};
+  const cf=$('contactForm');
+  cf.elements.phone.value=c.phone||''; cf.elements.email.value=c.email||''; cf.elements.address.value=c.address||'';
+  $('slideForm').elements.caption.value=siteData.sliderCaption||'';
+}
+document.addEventListener('click', async e => {
+  const edit=e.target.closest('[data-edit]');
+  const del=e.target.closest('[data-delete]');
+  const reset=e.target.closest('[data-reset]');
+  if(reset){resetForm(reset.dataset.reset);return;}
+  if(edit) {
+    const key=edit.dataset.edit, id=edit.dataset.id, item=siteData[key].find(x=>x.id===id);
+    if(!item)return;
+    const formId={courses:'courseForm',notes:'noteForm',websites:'websiteForm'}[key], form=$(formId);
+    for(const field of ['id','title','desc','price','url','icon']) if(form.elements[field]) form.elements[field].value=item[field]||'';
+    form.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  if(del) {
+    if(!confirm('Kya aap is item ko delete karna chahte hain?'))return;
+    const key=del.dataset.delete, id=del.dataset.id;
+    siteData[key]=siteData[key].filter(x=>x.id!==id);
+    try{await saveData();renderAdminLists();}catch(err){alert('Delete nahi hua: '+err.message);}
+  }
+});
+bindContentForm('courseForm','courses');
+bindContentForm('noteForm','notes');
+bindContentForm('websiteForm','websites');
+bindContentForm('contactForm','contact');
+$('slideForm').addEventListener('submit', async e=>{
+  e.preventDefault(); if(!currentUser)return;
+  siteData.sliderCaption=e.currentTarget.elements.caption.value.trim();
+  try{await saveData();}catch(err){alert('Save nahi hua: '+err.message);}
+});
+$('loginBtn').addEventListener('click', async ()=>{
+  const email=$('adminEmail').value.trim(), password=$('adminPassword').value;
+  if(!email||!password){$('loginMessage').textContent='Email aur password dono daalein.';return;}
+  $('loginBtn').disabled=true;
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  $('loginBtn').disabled=false;
+  if(error){$('loginMessage').textContent='Login failed: '+error.message;return;}
+  currentUser=data.user; showAdmin();
+  try{await loadData();renderAdminLists();$('loginMessage').textContent='';}
+  catch(err){alert('Data load error: '+err.message);}
+});
+$('logoutBtn').addEventListener('click', async ()=>{
+  await supabaseClient.auth.signOut(); currentUser=null; showAdmin();
+});
+$('year').textContent=new Date().getFullYear();
+
+async function init() {
+  try {
+    if (!window.supabase) throw new Error('Supabase library load nahi hui. Internet connection check karein.');
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    currentUser=session?.user||null;
+    await loadData();
+    showAdmin();
+    setStatus('Supabase connected. Website data online load ho gaya.','ok');
+    supabaseClient.auth.onAuthStateChange((_event,session2)=>{
+      currentUser=session2?.user||null; showAdmin();
+    });
+  } catch(err) {
+    setStatus('Supabase connection / database error: '+err.message,'err');
+    console.error(err);
+  }
+}
+init();
+})();
+</script>
+</body>
+</html>
